@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083825-7025-BartoliStanicaReducedCriticalPointConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $m$, put $q=2^m$. Suppose $f\\in\\mathbb{F}_q[x]$ is the reduced representative of an almost perfect nonlinear (APN) permutation of $\\mathbb{F}_q$. Must there exist $a\\in\\mathbb{F}_q$ such that its formal derivative satisfies $f'(a)=0$?",
+          "title": "Bartoli–Stănică reduced critical-point conjecture",
+          "value": "The conjecture tests whether exact APN permutation behavior and reduction force a zero of the formal derivative over the residue field. By the standard Galois-ring permutation criterion, the absence of such a zero is precisely the lifting condition for a fixed residue permutation."
+        },
+        "zh": {
+          "statement": "对于每个正整数 $m$，令 $q=2^m$。设 $f\\in\\mathbb{F}_q[x]$ 是 $\\mathbb{F}_q$ 上一个几乎完全非线性（APN）置换的约化代表多项式。是否必然存在 $a\\in\\mathbb{F}_q$，使其形式导数满足 $f'(a)=0$？",
+          "title": "Bartoli–Stănică 约化 APN 置换多项式临界点猜想",
+          "value": "该猜想检验精确 APN 置换性质及约化代表条件是否迫使形式导数在剩余域内出现零点。由标准 Galois 环置换判据可知，对固定的剩余域置换多项式，形式导数在该域内处处非零恰是可提升为置换多项式的条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniele Bartoli",
+          "Pantelimon Stănică"
+        ],
+        "locator": "arXiv:2608.30808v1, §2, Conjecture 2, quoted in the fixed dossier. arXiv:2608.30808v3, Definition 1.1 (p. 2), Theorem 2.2 (p. 4), §5 (pp. 13–15), especially Theorem 5.1.",
+        "path": "README.md",
+        "prior_credit": "Bartoli and Stănică posed the reduced critical-point conjecture in v1. Wenlin Zhang and Haobo supplied the degree-24 counterexample over the field of 32 elements and its Lean 4 certificate through TrureTuring. Bartoli and Stănică explicitly attribute the example and certificate and independently verify the counterexample in v3, Theorem 5.1. Since 24 < 32, it is reduced, and the same evaluation map is bijective and has differential uniformity two while the formal derivative has no zero in its field. This refutes the original universal statement.",
+        "revision": "ee039f5333b5ffffc9384db1c6fc1cce14d80a5d",
+        "sha256": "30d9b5244be528bcc508ceb5f2a93659e40fafe2e930f0e4e24e517c1779cffa"
+      },
+      "state": "preparing",
+      "target_digest": "bd8d3f1c937350bdd6bb0eaddcb58d54b3514cf9b149333a0e6355ccdffe4f4b"
+    }
+  }
 }
