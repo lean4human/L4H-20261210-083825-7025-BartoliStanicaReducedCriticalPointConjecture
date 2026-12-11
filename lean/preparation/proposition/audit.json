@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order one is excluded by positive dimension and would also be impossible for a field. Order two is included by the frozen positive-dimension reading.",
+      "clause": "field-and-order",
+      "conclusion": "The witness is quantified inside the same K that carries the given polynomial. The proposition does not require a derivative root over a field extension.",
+      "definitions": "The notation for the finite field of order q is represented by the field structure on K, its Fintype instance, and the separate field-cardinality equality.",
+      "dependencies": "Mathlib supplies the field and finite-type structures, characteristic, and finite cardinality. The frozen file defines no particular coordinate model for the field.",
+      "hypotheses": "Field, finiteness, decidable equality for counting, characteristic two, and order two to the power m supply the exact arithmetic domain for polynomial evaluation.",
+      "nonvacuity": "The order and characteristic hypotheses have a concrete realization at dimension five in the field of order 32 used in Theorem 5.1.",
+      "quantifiers": "The proposition is universal over finite fields K and then over admissible dimensions m. A field of the indicated order represents the field in the source up to isomorphism.",
+      "scope_and_credit": "The reduced finite-field conjecture uses the field itself as domain and codomain. The Galois ring in the paper is used to explain the consequence of the derivative condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The frozen statement includes m = 1. The fixed dossier quotes v1 as every q = 2^m. The v3 introduction sets m ≥ 2 for its APN discussion.",
+      "clause": "positive-dimension",
+      "conclusion": "For every dimension admitted by these antecedents, the remaining hypotheses imply existence of a derivative root in that same finite field as the proposed claim.",
+      "definitions": "The symbol q is an abbreviation in the manuscript. The target uses the natural number two to the power m at the cardinality and degree bounds.",
+      "dependencies": "The source abbreviation is unfolded using Nat exponentiation and Fintype.card. Field structure and characteristic are explicit in the preceding binders.",
+      "hypotheses": "The Lean antecedents require 0 < m and give the finite field exactly two to the power m elements. They add no parity or divisibility restriction.",
+      "nonvacuity": "Dimension five meets both the positive-dimension target and the revised paper convention. The order-32 certificate uses the corresponding cardinality identity.",
+      "quantifiers": "For each field K, the target universally quantifies a natural number m and requires both positivity and the stated equality of cardinalities.",
+      "scope_and_credit": "This checks the literal v1 conjecture sentence as preserved in the dossier. The verified v3 counterexample at m = 5 lies within the dimension range in both readings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree exactly q is excluded. Although the zero polynomial satisfies the reduced degree bound in Lean, its evaluation cannot be bijective on a field.",
+      "clause": "reduced-representative",
+      "conclusion": "The conclusion concerns the formal derivative of that reduced polynomial. Changing to another representative of the evaluation map could change the derivative.",
+      "definitions": "The reduced representative is the unique polynomial of degree strictly below the order inducing the given function, by the interpolation statement on page 2.",
+      "dependencies": "The statement relies on Mathlib Polynomial and degree. The source uniqueness of interpolation explains the degree predicate without a separate interpolation algorithm.",
+      "hypotheses": "The strict inequality is on the ordinary degree of the same polynomial quantified in the target. The right side is the natural field size two to the power m.",
+      "nonvacuity": "Theorem 5.1 exhibits a reduced polynomial of ordinary degree 24 over a field of order 32 and the proof uses its evaluation and derivative throughout.",
+      "quantifiers": "For each admissible field and dimension, every polynomial over that field is quantified, subject to its reduced degree bound and the evaluation hypotheses.",
+      "scope_and_credit": "The restriction is on ordinary univariate degree. The Boolean quadraticity of the example from Remark 5.2 is extra information about that witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Constant functions fail bijectivity over every field admitted by the target because the zero and unit elements of a field are distinct.",
+      "clause": "permutation",
+      "conclusion": "The same polynomial used to define the permutation is later differentiated formally. The degree and APN hypotheses constrain this common evaluation problem.",
+      "definitions": "The paper calls a polynomial a permutation polynomial when its induced function is bijective. Lean uses the evaluation function with domain and codomain K.",
+      "dependencies": "Mathlib defines polynomial evaluation and Function.Bijective. No separately quantified function stands between the polynomial and the permutation predicate.",
+      "hypotheses": "Function.Bijective enforces injectivity and surjectivity for the exact polynomial already required to satisfy the strict degree bound.",
+      "nonvacuity": "Theorem 5.1 prints the complete evaluation list and states that every field label occurs once. The fixed result provides the corresponding bijectivity fact.",
+      "quantifiers": "Bijectivity is required of the evaluation map on the entire field, for each polynomial surviving the dimension, order, and reducedness antecedents.",
+      "scope_and_credit": "This is the field permutation in the conjecture sentence and on page 2. The polynomial evaluation used for the Galois-ring lifting criterion is separate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The filter can return an empty fiber and thus cardinality zero. The nonzero-direction restriction keeps the identically zero direction out of the maximum.",
+      "clause": "differential-fiber",
+      "conclusion": "The fiber count feeds both the uniform upper bound and the witness of equality required by exact APN, before the implication to a formal derivative root.",
+      "definitions": "The source directional derivative is the sum f(x + u) + f(x). Lean names the same direction a and counts precisely the x satisfying equality to b.",
+      "dependencies": "Finset.univ and filter supply the domain and count. Characteristic two gives the source addition convention for the directional derivative.",
+      "hypotheses": "Finiteness and decidable equality support the filter. Direction zero is excluded when applying APN, and the output b is allowed to be any field element.",
+      "nonvacuity": "Theorem 5.1 states that the fiber for direction label 1 and output 16 contains labels 24 and 25. This uses the same field operations as polynomial evaluation.",
+      "quantifiers": "For each direction and output, the fiber count ranges over every x in the field. The APN predicate then considers every nonzero direction and each field output.",
+      "scope_and_credit": "This is the fiber of Definition 1.1. Its direction variable is local to the APN definition, independently of the variable for the formal derivative root.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair with zero direction is ineligible for either conjunct. The attainment condition rules out an all-empty family or any family with maximum below two.",
+      "clause": "exact-apn",
+      "conclusion": "Under this precise APN hypothesis and the other antecedents, the target concludes a field-rational root of the formal derivative.",
+      "definitions": "For a finite family of fibers over nonzero directions and all field outputs, a maximum of two is exactly an upper bound of two together with attainment.",
+      "dependencies": "The exact condition uses the preceding definition of fiber cardinality and natural-number comparison. No external APN predicate is imported.",
+      "hypotheses": "The APN predicate is an antecedent for the same polynomial whose degree and evaluation are checked. It includes both conjuncts of the exact condition.",
+      "nonvacuity": "Theorem 5.1 reports all 992 relevant fibers as zero or two and gives an explicit size-two example. Thus the APN hypothesis is concretely attainable.",
+      "quantifiers": "The first conjunct covers all nonzero directions and all outputs. The second requires at least one ordered pair of that same kind attaining two.",
+      "scope_and_credit": "The exact value agrees with Definition 1.1 and the v1 dossier explanation. It is independent of any polynomial lift or choice of higher coefficient digits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root may be zero or nonzero. Critical points in proper extension fields or at infinity are outside the quantified domain of this source claim.",
+      "clause": "formal-derivative-root",
+      "conclusion": "The Lean conclusion is existence of a zero. The manuscript question asks whether that implication holds. The separate certificate has the type of its negation.",
+      "definitions": "A rational critical point is a root of the formal polynomial derivative in the coefficient field, as defined after Definition 1.1 on page 2.",
+      "dependencies": "Mathlib Polynomial.derivative and eval express the formal derivative and its evaluation. The target imports no written or formalized refutation.",
+      "hypotheses": "The derivative is taken on the same polynomial used for reducedness, permutation and APN. The element is subject only to membership in K.",
+      "nonvacuity": "Theorem 5.1 verifies that all hypotheses hold for one polynomial of degree 24 and that its derivative is nowhere zero on the field of order 32.",
+      "quantifiers": "For each admissible field, dimension and polynomial with all stated hypotheses, the proposition asserts existence of a single element in that field.",
+      "scope_and_credit": "Bartoli and Stănică pose the archived conjecture and verify the counterexample in v3. Section 5 credits the degree-24 example and Lean certificate to Zhang and Haobo.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "376c59803b835669d3594b32ce4c471ef814574881ef4cfcae86fda35d9d5a9f",
+  "repository": "lean4human/L4H-20261210-083825-7025-BartoliStanicaReducedCriticalPointConjecture",
+  "reviewer_operation": "site-review-bqVwBmDEzfXr0TCqCs_XQ0jAfsEAJmi_fuexdnR8E-g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed dossier quotes the original universal conjecture in full as a single sentence. The frozen manuscript and Target.lean retain its full literal positive-dimension domain, reducedness, permutation condition, exact APN definition, and existential rational critical point. The APN maximum of Definition 1.1 is represented by an upper bound and attainment over precisely the admissible fibers. The v3 text distinguishes formal differentiation of the fixed polynomial from directional differences. The written and Lean refutations use a common example in dimension five and preserve the target as the proposition asked in the original question.",
+  "source_digest": "30d9b5244be528bcc508ceb5f2a93659e40fafe2e930f0e4e24e517c1779cffa",
+  "target_id": "proposition"
+}

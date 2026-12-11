@@ -24,6 +24,30 @@
           "value": "该猜想检验精确 APN 置换性质及约化代表条件是否迫使形式导数在剩余域内出现零点。由标准 Galois 环置换判据可知，对固定的剩余域置换多项式，形式导数在该域内处处非零恰是可提升为置换多项式的条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The manuscript and Lean include dimension one and exclude zero. The v3 convention starts at dimension two. Exact APN excludes zero direction, permits empty individual fibers, and requires at least one size-two fiber. The degree bound is strict.",
+        "correspondence": {
+          "conclusion": "The conjectured conclusion is a root in the same field of the formal derivative of the reduced polynomial. The v3 Theorem 5.1 counterexample and the pinned Lean result establish the negation.",
+          "correspondence": "The audit anchors each substantive clause in the frozen manuscript and in the actual Lean text. The pinned upstream claim and both helpers agree with the target after renaming the three definitions.",
+          "definitions": "Definition 1.1 and the surrounding v3 page 2 text specify the characteristic-two differential fibers, APN uniformity exactly two, bijective evaluation, reduced representative, and rational zeros of the formal derivative.",
+          "hypotheses": "The target requires a finite field of order 2^m in characteristic two for m > 0, a polynomial of degree strictly below that order, bijective evaluation, and a uniform fiber bound of two attained somewhere.",
+          "reviewer": "site-review-bqVwBmDEzfXr0TCqCs_XQ0jAfsEAJmi_fuexdnR8E-g",
+          "scope": "The target addresses the literal archived reduced critical-point claim. The v3 lifting theorem is motivation and the Rønjom–Sandrib conjecture has its own source attribution. The counterexample at dimension five is inside the v3 range m ≥ 2.",
+          "source_statement": "The dossier preserves the v1 §2 Conjecture 2 sentence. The frozen manuscript makes its universal reduced finite-field statement explicit and retains the positive dimension range of the literal archived sentence."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib and defines the fiber count and exact APN locally. The Galois-ring criterion and previous proof enter the reading and citations. The separate Solution.lean calls the pinned negation theorem.",
+        "domains": "Natural number m is positive. Each polynomial, input, nonzero direction, output, and derivative witness belongs to the same finite-field setting, with ordinary degree compared to the field size.",
+        "evidence": {
+          "audit_sha256": "d85d7bb4fed6be881c55b88313b69d522cc7ecbe88afbcf2cb6d02d5c0970f0e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "376c59803b835669d3594b32ce4c471ef814574881ef4cfcae86fda35d9d5a9f"
+        },
+        "nonvacuity": "The example verified in v3 Theorem 5.1 has dimension five, degree 24 < 32, bijective evaluation, and a size-two fiber with no larger fibers. Its nowhere-zero derivative refutes the universal implication.",
+        "preparer": "site-publication-ee039f5333b5ffffc9384db1c6fc1cce14d80a5d",
+        "reviewer": "site-review-bqVwBmDEzfXr0TCqCs_XQ0jAfsEAJmi_fuexdnR8E-g",
+        "source_sha256": "30d9b5244be528bcc508ceb5f2a93659e40fafe2e930f0e4e24e517c1779cffa",
+        "target_digest": "bd8d3f1c937350bdd6bb0eaddcb58d54b3514cf9b149333a0e6355ccdffe4f4b"
+      },
       "source": {
         "authors": [
           "Daniele Bartoli",
@@ -35,7 +59,7 @@
         "revision": "ee039f5333b5ffffc9384db1c6fc1cce14d80a5d",
         "sha256": "30d9b5244be528bcc508ceb5f2a93659e40fafe2e930f0e4e24e517c1779cffa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bd8d3f1c937350bdd6bb0eaddcb58d54b3514cf9b149333a0e6355ccdffe4f4b"
     }
   }

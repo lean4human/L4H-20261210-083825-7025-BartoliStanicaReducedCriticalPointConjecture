@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The field $\\mathbb{F}_q$ has characteristic two and $q$ elements.",
+      "id": "field-and-order",
+      "lean_fragment": "∀ (K : Type) [Field K] [Fintype K] [DecidableEq K] [CharP K 2],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $m$, put $q=2^m$.",
+      "id": "positive-dimension",
+      "lean_fragment": "∀ m : Nat, 0 < m → Fintype.card K = 2 ^ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $f\\in\\mathbb{F}_q[x]$ is the reduced representative of an almost perfect nonlinear (APN) permutation of $\\mathbb{F}_q$.",
+      "id": "reduced-representative",
+      "lean_fragment": "∀ f : Polynomial K, f.degree < (2 ^ m : Nat) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The evaluation map $x\\mapsto f(x)$ is bijective and $\\deg f<q$.",
+      "id": "permutation",
+      "lean_fragment": "Function.Bijective (fun x : K => f.eval x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "APN means that the differential uniformity is exactly two, namely $\\max_{u\\in\\mathbb{F}_q\\setminus\\{0\\},\\,b\\in\\mathbb{F}_q}|\\{x\\in\\mathbb{F}_q:f(x+u)+f(x)=b\\}|=2$.",
+      "id": "differential-fiber",
+      "lean_fragment": "(Finset.univ.filter fun x : K => f.eval (x + a) + f.eval x = b).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, every such fiber has size at most two and some fiber has size exactly two.",
+      "id": "exact-apn",
+      "lean_fragment": "  (∀ a b : K, a ≠ 0 → bartoliStanicaDifferentialFiberSize f a b ≤ 2) ∧\n  (∃ a b : K, a ≠ 0 ∧ bartoliStanicaDifferentialFiberSize f a b = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist $a\\in\\mathbb{F}_q$ such that its formal derivative satisfies $f'(a)=0$?",
+      "id": "formal-derivative-root",
+      "lean_fragment": "bartoliStanicaExactAPN f → ∃ a : K, f.derivative.eval a = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ee039f5333b5ffffc9384db1c6fc1cce14d80a5d",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the entire implication using the same polynomial for the reduced degree bound, the bijection, the exact differential uniformity, and the formal derivative. Theorem 5.1 gives a degree-24 counterexample over the field of order 32 and the pinned Lean theorem proves the negation of this target.",
+      "credit": "Daniele Bartoli and Pantelimon Stănică posed Conjecture 2 in v1, as quoted in the fixed dossier. They verify the degree-24 example in v3, Theorem 5.1. Section 5 and the Acknowledgments credit Wenlin Zhang and Haobo with the example and its Lean 4 certificate through TrureTuring.",
+      "motivation": "The conjecture asks whether a reduced polynomial inducing an APN permutation must have a rational critical point. Theorem 2.2 connects the formal derivative of that fixed polynomial to coefficientwise permutation lifts at every ring level greater than one.",
+      "statement": "For every positive integer $m$, put $q=2^m$. Suppose $f\\in\\mathbb{F}_q[x]$ is the reduced representative of an almost perfect nonlinear (APN) permutation of $\\mathbb{F}_q$. Must there exist $a\\in\\mathbb{F}_q$ such that its formal derivative satisfies $f'(a)=0$?",
+      "title": "Bartoli–Stănică reduced critical-point conjecture"
+    },
+    "zh": {
+      "contribution": "冻结目标以同一个多项式表达次数严格小于域大小、求值双射、差分均匀度恰为二和形式导数存在域内零点。定理 5.1 给出 32 元域上的 24 次反例，固定的 Lean 声明证明目标的否定。",
+      "credit": "固定档案引录的第一版猜想 2 由 Daniele Bartoli 和 Pantelimon Stănică 提出。第三版定理 5.1 验证该反例。第五节和致谢将 24 次反例及 Lean 4 证书归功于 TrureTuring 项目的 Wenlin Zhang 和 Haobo。",
+      "motivation": "猜想询问诱导 APN 置换的约化多项式是否一定有域内临界点。论文定理 2.2 将这个固定多项式的形式导数与每个大于一的环层级上的逐系数置换提升联系起来。",
+      "statement": "对于每个正整数 $m$，令 $q=2^m$。设 $f\\in\\mathbb{F}_q[x]$ 是 $\\mathbb{F}_q$ 上一个几乎完全非线性（APN）置换的约化代表多项式。是否必然存在 $a\\in\\mathbb{F}_q$，使其形式导数满足 $f'(a)=0$？",
+      "title": "Bartoli–Stănică 约化 APN 置换多项式临界点猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083825-7025-BartoliStanicaReducedCriticalPointConjecture",
+  "review_scope": {
+    "boundary_cases": "The manuscript and Lean include dimension one and exclude zero. The v3 convention starts at dimension two. Exact APN excludes zero direction, permits empty individual fibers, and requires at least one size-two fiber. The degree bound is strict.",
+    "correspondence": {
+      "conclusion": "The conjectured conclusion is a root in the same field of the formal derivative of the reduced polynomial. The v3 Theorem 5.1 counterexample and the pinned Lean result establish the negation.",
+      "correspondence": "The audit anchors each substantive clause in the frozen manuscript and in the actual Lean text. The pinned upstream claim and both helpers agree with the target after renaming the three definitions.",
+      "definitions": "Definition 1.1 and the surrounding v3 page 2 text specify the characteristic-two differential fibers, APN uniformity exactly two, bijective evaluation, reduced representative, and rational zeros of the formal derivative.",
+      "hypotheses": "The target requires a finite field of order 2^m in characteristic two for m > 0, a polynomial of degree strictly below that order, bijective evaluation, and a uniform fiber bound of two attained somewhere.",
+      "reviewer": "site-review-bqVwBmDEzfXr0TCqCs_XQ0jAfsEAJmi_fuexdnR8E-g",
+      "scope": "The target addresses the literal archived reduced critical-point claim. The v3 lifting theorem is motivation and the Rønjom–Sandrib conjecture has its own source attribution. The counterexample at dimension five is inside the v3 range m ≥ 2.",
+      "source_statement": "The dossier preserves the v1 §2 Conjecture 2 sentence. The frozen manuscript makes its universal reduced finite-field statement explicit and retains the positive dimension range of the literal archived sentence."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib and defines the fiber count and exact APN locally. The Galois-ring criterion and previous proof enter the reading and citations. The separate Solution.lean calls the pinned negation theorem.",
+    "domains": "Natural number m is positive. Each polynomial, input, nonzero direction, output, and derivative witness belongs to the same finite-field setting, with ordinary degree compared to the field size.",
+    "nonvacuity": "The example verified in v3 Theorem 5.1 has dimension five, degree 24 < 32, bijective evaluation, and a size-two fiber with no larger fibers. Its nowhere-zero derivative refutes the universal implication.",
+    "preparer": "site-publication-ee039f5333b5ffffc9384db1c6fc1cce14d80a5d",
+    "reviewer": "site-review-bqVwBmDEzfXr0TCqCs_XQ0jAfsEAJmi_fuexdnR8E-g",
+    "source_sha256": "30d9b5244be528bcc508ceb5f2a93659e40fafe2e930f0e4e24e517c1779cffa",
+    "target_digest": "bd8d3f1c937350bdd6bb0eaddcb58d54b3514cf9b149333a0e6355ccdffe4f4b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniele Bartoli",
+      "Pantelimon Stănică"
+    ],
+    "locator": "arXiv:2608.30808v1, §2, Conjecture 2, quoted in the fixed dossier. arXiv:2608.30808v3, Definition 1.1 (p. 2), Theorem 2.2 (p. 4), §5 (pp. 13–15), especially Theorem 5.1.",
+    "path": "README.md",
+    "prior_credit": "Bartoli and Stănică posed the reduced critical-point conjecture in v1. Wenlin Zhang and Haobo supplied the degree-24 counterexample over the field of 32 elements and its Lean 4 certificate through TrureTuring. Bartoli and Stănică explicitly attribute the example and certificate and independently verify the counterexample in v3, Theorem 5.1. Since 24 < 32, it is reduced, and the same evaluation map is bijective and has differential uniformity two while the formal derivative has no zero in its field. This refutes the original universal statement.",
+    "revision": "ee039f5333b5ffffc9384db1c6fc1cce14d80a5d",
+    "sha256": "30d9b5244be528bcc508ceb5f2a93659e40fafe2e930f0e4e24e517c1779cffa"
+  },
+  "source_digest": "30d9b5244be528bcc508ceb5f2a93659e40fafe2e930f0e4e24e517c1779cffa",
+  "sources": {
+    "README.md": {
+      "sha256": "30d9b5244be528bcc508ceb5f2a93659e40fafe2e930f0e4e24e517c1779cffa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef bartoliStanicaDifferentialFiberSize {K : Type} [Field K] [Fintype K] [DecidableEq K]\n    (f : Polynomial K) (a b : K) : Nat :=\n  (Finset.univ.filter fun x : K => f.eval (x + a) + f.eval x = b).card\n\ndef bartoliStanicaExactAPN {K : Type} [Field K] [Fintype K] [DecidableEq K]\n    (f : Polynomial K) : Prop :=\n  (∀ a b : K, a ≠ 0 → bartoliStanicaDifferentialFiberSize f a b ≤ 2) ∧\n  (∃ a b : K, a ≠ 0 ∧ bartoliStanicaDifferentialFiberSize f a b = 2)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [Fintype K] [DecidableEq K] [CharP K 2],\n    ∀ m : Nat, 0 < m → Fintype.card K = 2 ^ m →\n    ∀ f : Polynomial K, f.degree < (2 ^ m : Nat) →\n      Function.Bijective (fun x : K => f.eval x) →\n      bartoliStanicaExactAPN f → ∃ a : K, f.derivative.eval a = 0\n",
+    "state": "preparing",
+    "target_digest": "bd8d3f1c937350bdd6bb0eaddcb58d54b3514cf9b149333a0e6355ccdffe4f4b"
+  },
+  "target_id": "proposition"
+}
